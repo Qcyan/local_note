@@ -1,0 +1,115 @@
+<h2>层级导航的交互方式</h2>
+<p class="subtitle">手机端，如何展示分类和子页面？</p>
+
+<div class="cards">
+
+  <div class="card" data-choice="accordion" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#fafaf8;padding:16px;border-bottom:1px solid #eee;max-width:320px;margin:0 auto;">
+      <div style="font-size:12px;font-weight:500;color:#1a1a18;margin-bottom:12px;">我的页面</div>
+
+      <!-- 展开的分类 -->
+      <div style="margin-bottom:6px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:#fff;border:0.5px solid rgba(0,0,0,0.12);border-radius:8px 8px 0 0;">
+          <span style="font-size:12px;font-weight:500;color:#1a1a18;">📈 基金</span>
+          <span style="font-size:10px;color:#888;">▲</span>
+        </div>
+        <div style="background:#f5f5f3;border:0.5px solid rgba(0,0,0,0.08);border-top:none;border-radius:0 0 8px 8px;padding:6px 8px;display:flex;flex-direction:column;gap:4px;">
+          <div style="padding:6px 10px;font-size:11px;color:#185FA5;background:#E6F1FB;border-radius:6px;">沪深300指数基金操作建议</div>
+          <div style="padding:6px 10px;font-size:11px;color:#1a1a18;background:#fff;border-radius:6px;">纳指100定投策略</div>
+          <div style="padding:6px 10px;font-size:11px;color:#1a1a18;background:#fff;border-radius:6px;">债券基金配置方案</div>
+        </div>
+      </div>
+
+      <!-- 折叠的分类 -->
+      <div style="margin-bottom:6px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:#fff;border:0.5px solid rgba(0,0,0,0.12);border-radius:8px;">
+          <span style="font-size:12px;font-weight:500;color:#6b6b68;">💪 运动</span>
+          <span style="font-size:10px;color:#ccc;">▼</span>
+        </div>
+      </div>
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:#fff;border:0.5px solid rgba(0,0,0,0.12);border-radius:8px;">
+          <span style="font-size:12px;font-weight:500;color:#6b6b68;">🍜 食谱</span>
+          <span style="font-size:10px;color:#ccc;">▼</span>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A · 折叠分类</h3>
+      <p>点击分类展开子页面列表，其他分类自动收起，全部在一个页面内完成</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="twolevel" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#fafaf8;padding:16px;border-bottom:1px solid #eee;max-width:320px;margin:0 auto;">
+
+      <!-- 场景1：首页 -->
+      <div style="margin-bottom:10px;">
+        <div style="font-size:10px;color:#aaa;margin-bottom:6px;text-align:center;">— 首页 —</div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#fff;border:0.5px solid rgba(0,0,0,0.12);border-radius:8px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="font-size:16px;">📈</span>
+              <div>
+                <div style="font-size:12px;font-weight:500;color:#1a1a18;">基金</div>
+                <div style="font-size:10px;color:#aaa;">3 个页面</div>
+              </div>
+            </div>
+            <span style="font-size:12px;color:#ccc;">›</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#fff;border:0.5px solid rgba(0,0,0,0.12);border-radius:8px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span style="font-size:16px;">💪</span>
+              <div>
+                <div style="font-size:12px;font-weight:500;color:#1a1a18;">运动</div>
+                <div style="font-size:10px;color:#aaa;">2 个页面</div>
+              </div>
+            </div>
+            <span style="font-size:12px;color:#ccc;">›</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 场景2：进入基金 -->
+      <div>
+        <div style="font-size:10px;color:#aaa;margin-bottom:6px;text-align:center;">— 点击「基金」后 —</div>
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;">
+          <span style="font-size:10px;color:#185FA5;">← 返回</span>
+          <span style="font-size:12px;font-weight:500;color:#1a1a18;">基金</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:5px;">
+          <div style="padding:8px 12px;background:#fff;border:0.5px solid rgba(0,0,0,0.12);border-radius:8px;font-size:11px;color:#1a1a18;">沪深300指数基金操作建议</div>
+          <div style="padding:8px 12px;background:#fff;border:0.5px solid rgba(0,0,0,0.12);border-radius:8px;font-size:11px;color:#1a1a18;">纳指100定投策略</div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B · 两级页面</h3>
+      <p>首页只显示分类，点进去再看子页面列表，层级清晰，适合内容很多时</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="tabs" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#fafaf8;padding:16px;border-bottom:1px solid #eee;max-width:320px;margin:0 auto;">
+      <div style="font-size:12px;font-weight:500;color:#1a1a18;margin-bottom:10px;">我的页面</div>
+      <!-- Tab 栏 -->
+      <div style="display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;">
+        <div style="padding:5px 12px;border-radius:20px;background:#E6F1FB;color:#185FA5;font-size:11px;font-weight:500;white-space:nowrap;">📈 基金</div>
+        <div style="padding:5px 12px;border-radius:20px;background:#fff;border:0.5px solid rgba(0,0,0,0.2);color:#6b6b68;font-size:11px;white-space:nowrap;">💪 运动</div>
+        <div style="padding:5px 12px;border-radius:20px;background:#fff;border:0.5px solid rgba(0,0,0,0.2);color:#6b6b68;font-size:11px;white-space:nowrap;">🍜 食谱</div>
+        <div style="padding:5px 12px;border-radius:20px;background:#fff;border:0.5px solid rgba(0,0,0,0.2);color:#6b6b68;font-size:11px;white-space:nowrap;">全部</div>
+      </div>
+      <!-- 当前分类内容 -->
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <div style="padding:9px 12px;background:#fff;border:0.5px solid rgba(0,0,0,0.12);border-radius:8px;font-size:11px;color:#1a1a18;">沪深300指数基金操作建议</div>
+        <div style="padding:9px 12px;background:#fff;border:0.5px solid rgba(0,0,0,0.12);border-radius:8px;font-size:11px;color:#1a1a18;">纳指100定投策略</div>
+        <div style="padding:9px 12px;background:#fff;border:0.5px solid rgba(0,0,0,0.12);border-radius:8px;font-size:11px;color:#1a1a18;">债券基金配置方案</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C · 顶部标签栏</h3>
+      <p>顶部标签切换分类，类似现有 note.html 的 tab 设计，操作顺手，一眼看到所有分类</p>
+    </div>
+  </div>
+
+</div>

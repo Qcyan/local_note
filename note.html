@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>美背瘦腿训练计划</title>
+<style>
+  :root {
+    --color-background-primary: #ffffff;
+    --color-background-secondary: #f5f5f3;
+    --color-background-info: #E6F1FB;
+    --color-text-primary: #1a1a18;
+    --color-text-secondary: #6b6b68;
+    --color-text-info: #185FA5;
+    --color-border-tertiary: rgba(0,0,0,0.15);
+    --color-border-secondary: rgba(0,0,0,0.3);
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+    --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); background: #fafaf8; color: var(--color-text-primary); padding: 1.5rem; max-width: 700px; margin: 0 auto; }
+  h1 { font-size: 20px; font-weight: 500; margin-bottom: 1.5rem; color: var(--color-text-primary); }
+
+  .plan-wrap { padding: 1rem 0; font-family: var(--font-sans); }
+  .tab-row { display: flex; gap: 8px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .tab-btn { padding: 7px 16px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); background: transparent; color: var(--color-text-secondary); font-size: 13px; cursor: pointer; transition: all 0.15s; }
+  .tab-btn.active { background: var(--color-background-info); color: var(--color-text-info); border-color: transparent; font-weight: 500; }
+  .tab-btn:hover:not(.active) { background: var(--color-background-secondary); }
+  .section { display: none; }
+  .section.visible { display: block; }
+  .day-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; margin-bottom: 12px; }
+  .day-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .day-badge { font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: var(--border-radius-md); }
+  .badge-back { background: #E6F1FB; color: #0C447C; }
+  .badge-legs { background: #EEEDFE; color: #3C3489; }
+  .badge-rest { background: #F1EFE8; color: #444441; }
+  .badge-full { background: #E1F5EE; color: #085041; }
+  .day-title { font-size: 15px; font-weight: 500; color: var(--color-text-primary); }
+  .exercise-list { display: flex; flex-direction: column; gap: 7px; }
+  .exercise-row { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; }
+  .ex-num { width: 20px; height: 20px; border-radius: 50%; background: var(--color-background-secondary); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 500; color: var(--color-text-secondary); flex-shrink: 0; margin-top: 1px; }
+  .ex-name { font-weight: 500; color: var(--color-text-primary); }
+  .ex-detail { color: var(--color-text-secondary); font-size: 12px; margin-top: 2px; }
+  .tip-box { margin-top: 10px; background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 8px 12px; font-size: 12px; color: var(--color-text-secondary); border-left: 2px solid #85B7EB; }
+  .notice-card { background: #FAEEDA; border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; margin-bottom: 12px; }
+  .notice-title { font-size: 13px; font-weight: 500; color: #633806; margin-bottom: 6px; }
+  .notice-item { font-size: 12px; color: #854F0B; line-height: 1.7; }
+  .progress-section { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; margin-bottom: 12px; }
+  .prog-title { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 12px; }
+  .prog-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .prog-label { font-size: 12px; color: var(--color-text-secondary); width: 80px; flex-shrink: 0; }
+  .prog-bar-bg { flex: 1; height: 6px; background: var(--color-background-secondary); border-radius: 3px; }
+  .prog-bar { height: 6px; border-radius: 3px; }
+  .warn-card { background: #FCEBEB; border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; margin-bottom: 12px; }
+  .warn-title { font-size: 13px; font-weight: 500; color: #791F1F; margin-bottom: 6px; }
+  .warn-item { font-size: 12px; color: #A32D2D; line-height: 1.8; }
+</style>
+</head>
+<body>
+
+<h1>每日30分钟 — 美背瘦腿训练计划</h1>
+
+<div class="plan-wrap">
+  <div class="tab-row">
+    <button class="tab-btn active" onclick="show('week', this)">每周安排</button>
+    <button class="tab-btn" onclick="show('back', this)">背部 & 肩颈</button>
+    <button class="tab-btn" onclick="show('legs', this)">瘦腿 & 马甲线</button>
+    <button class="tab-btn" onclick="show('tips', this)">注意事项</button>
+  </div>
+
+  <div id="week" class="section visible">
+    <div class="day-card">
+      <div class="day-header">
+        <span class="day-badge badge-back">背部修复日</span>
+        <span class="day-title">周一 / 周四</span>
+      </div>
+      <div class="exercise-list">
+        <div class="exercise-row"><div class="ex-num">1</div><div><div class="ex-name">前锯肌激活 — 靠墙推墙</div><div class="ex-detail">3组 × 15次 — 翼状肩胛核心修复</div></div></div>
+        <div class="exercise-row"><div class="ex-num">2</div><div><div class="ex-name">Y-T-W 肩胛稳定</div><div class="ex-detail">俯身 3组 × 10次 — 激活下斜方肌</div></div></div>
+        <div class="exercise-row"><div class="ex-num">3</div><div><div class="ex-name">弹力带坐姿划船</div><div class="ex-detail">3组 × 12次 — 中背肌群 & 肩胛回缩</div></div></div>
+        <div class="exercise-row"><div class="ex-num">4</div><div><div class="ex-name">猫牛式 + 胸椎旋转</div><div class="ex-detail">各10次 — 缓解肩颈酸痛</div></div></div>
+        <div class="exercise-row"><div class="ex-num">5</div><div><div class="ex-name">颈部拉伸放松</div><div class="ex-detail">每侧30秒 × 3 — 收尾放松</div></div></div>
+      </div>
+      <div class="tip-box">全程保持肩胛下沉，感受背部发力而非手臂用力</div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-header">
+        <span class="day-badge badge-legs">腿部塑形日</span>
+        <span class="day-title">周二 / 周五</span>
+      </div>
+      <div class="exercise-list">
+        <div class="exercise-row"><div class="ex-num">1</div><div><div class="ex-name">相扑深蹲</div><div class="ex-detail">4组 × 15次 — 内侧腿 & 臀部</div></div></div>
+        <div class="exercise-row"><div class="ex-num">2</div><div><div class="ex-name">侧卧蚌式开合</div><div class="ex-detail">3组 × 20次/侧 — 外侧臀激活</div></div></div>
+        <div class="exercise-row"><div class="ex-num">3</div><div><div class="ex-name">单腿臀桥</div><div class="ex-detail">3组 × 12次/侧 — 臀线 & 大腿后侧</div></div></div>
+        <div class="exercise-row"><div class="ex-num">4</div><div><div class="ex-name">站姿提踵</div><div class="ex-detail">3组 × 20次 — 细化小腿线条</div></div></div>
+        <div class="exercise-row"><div class="ex-num">5</div><div><div class="ex-name">大腿拉伸放松</div><div class="ex-detail">前后侧各30秒 — 消除腿部紧绷</div></div></div>
+      </div>
+      <div class="tip-box">深蹲时膝盖对准脚尖，避免内扣；腿部训练无需跳跃</div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-header">
+        <span class="day-badge badge-full">核心 & 全身日</span>
+        <span class="day-title">周三 / 周六</span>
+      </div>
+      <div class="exercise-list">
+        <div class="exercise-row"><div class="ex-num">1</div><div><div class="ex-name">死虫式</div><div class="ex-detail">3组 × 10次/侧 — 深层核心激活</div></div></div>
+        <div class="exercise-row"><div class="ex-num">2</div><div><div class="ex-name">平板支撑</div><div class="ex-detail">3组 × 30秒 — 马甲线基础</div></div></div>
+        <div class="exercise-row"><div class="ex-num">3</div><div><div class="ex-name">侧平板支撑</div><div class="ex-detail">2组 × 20秒/侧 — 腹斜肌线条</div></div></div>
+        <div class="exercise-row"><div class="ex-num">4</div><div><div class="ex-name">卷腹</div><div class="ex-detail">3组 × 15次 — 上腹显现</div></div></div>
+        <div class="exercise-row"><div class="ex-num">5</div><div><div class="ex-name">仰卧交替抬腿</div><div class="ex-detail">3组 × 12次/侧 — 下腹收紧</div></div></div>
+      </div>
+      <div class="tip-box">平板支撑时主动收腹，背部保持平直，勿塌腰</div>
+    </div>
+
+    <div class="day-card">
+      <div class="day-header">
+        <span class="day-badge badge-rest">休息 & 恢复</span>
+        <span class="day-title">周日</span>
+      </div>
+      <div class="exercise-list">
+        <div class="exercise-row"><div class="ex-num">1</div><div><div class="ex-name">全身泡沫轴放松</div><div class="ex-detail">10分钟 — 肩背 / 大腿 / 小腿</div></div></div>
+        <div class="exercise-row"><div class="ex-num">2</div><div><div class="ex-name">轻度瑜伽伸展</div><div class="ex-detail">20分钟 — 猫牛、下犬、鸽子式</div></div></div>
+      </div>
+      <div class="tip-box">休息日同样重要，让肌肉有时间修复生长</div>
+    </div>
+  </div>
+
+  <div id="back" class="section">
+    <div class="notice-card">
+      <div class="notice-title">关于翼状肩胛 — 先修复，再强化</div>
+      <div class="notice-item">翼状肩胛是前锯肌 + 下斜方肌无力导致的，需要优先激活这两块肌肉，才能让背部训练真正有效，也能缓解肩颈长期酸痛。</div>
+    </div>
+    <div class="day-card">
+      <div class="day-header"><span class="day-badge badge-back">动作详解</span><span class="day-title">靠墙推墙（最重要）</span></div>
+      <div class="exercise-list">
+        <div class="exercise-row"><div class="ex-num">①</div><div><div class="ex-name">站距墙20cm，双手推墙</div><div class="ex-detail">感受肩胛骨向外展开、贴近胸腔</div></div></div>
+        <div class="exercise-row"><div class="ex-num">②</div><div><div class="ex-name">保持手肘微弯，不要锁死</div><div class="ex-detail">目标是肩胛骨的运动，而非手臂力量</div></div></div>
+        <div class="exercise-row"><div class="ex-num">③</div><div><div class="ex-name">每次推出后停顿1秒</div><div class="ex-detail">感受前锯肌（腋下侧面）收紧</div></div></div>
+      </div>
+      <div class="tip-box">掌握此动作后可进阶为跪姿 / 俯撑推手</div>
+    </div>
+    <div class="day-card">
+      <div class="day-header"><span class="day-badge badge-back">动作详解</span><span class="day-title">Y-T-W 训练</span></div>
+      <div class="exercise-list">
+        <div class="exercise-row"><div class="ex-num">Y</div><div><div class="ex-name">俯身，双臂斜上方举起成Y形</div><div class="ex-detail">感受下斜方肌收缩，肩胛下角靠拢</div></div></div>
+        <div class="exercise-row"><div class="ex-num">T</div><div><div class="ex-name">双臂水平向两侧展开成T形</div><div class="ex-detail">保持肩膀下沉，不要耸肩</div></div></div>
+        <div class="exercise-row"><div class="ex-num">W</div><div><div class="ex-name">肘部弯曲成W形，外旋上臂</div><div class="ex-detail">强化肩袖肌群，改善圆肩体态</div></div></div>
+      </div>
+      <div class="tip-box">初期可不加重量，确保动作精准；进阶可手持500ml水瓶</div>
+    </div>
+  </div>
+
+  <div id="legs" class="section">
+    <div class="day-card">
+      <div class="day-header"><span class="day-badge badge-legs">瘦腿重点</span><span class="day-title">动作逻辑</span></div>
+      <div class="exercise-list">
+        <div class="exercise-row"><div class="ex-num">臀</div><div><div class="ex-name">优先练臀，腿自然细</div><div class="ex-detail">臀部激活后大腿代偿减少，视觉比例改善</div></div></div>
+        <div class="exercise-row"><div class="ex-num">拉</div><div><div class="ex-name">重视拉伸，避免腿部变粗</div><div class="ex-detail">训练后必做大腿拉伸，防止肌肉过紧</div></div></div>
+        <div class="exercise-row"><div class="ex-num">有</div><div><div class="ex-name">每周加1次低强度有氧</div><div class="ex-detail">快走 / 骑车 20分钟，加速整体脂肪消耗</div></div></div>
+      </div>
+    </div>
+    <div class="day-card">
+      <div class="day-header"><span class="day-badge badge-full">马甲线</span><span class="day-title">出线条的关键</span></div>
+      <div class="exercise-list">
+        <div class="exercise-row"><div class="ex-num">1</div><div><div class="ex-name">核心训练 × 腹部脂肪控制</div><div class="ex-detail">马甲线需要体脂降低 + 腹肌力量同步提升</div></div></div>
+        <div class="exercise-row"><div class="ex-num">2</div><div><div class="ex-name">饮食控制是关键</div><div class="ex-detail">减少精制碳水 + 保证蛋白质摄入（每公斤体重1.2g）</div></div></div>
+        <div class="exercise-row"><div class="ex-num">3</div><div><div class="ex-name">坚持8-12周可见明显效果</div><div class="ex-detail">初期重点先感受腹部收缩，不追求次数</div></div></div>
+      </div>
+      <div class="tip-box">体重104kg时，核心训练同时搭配饮食调整，马甲线会更快出现</div>
+    </div>
+  </div>
+
+  <div id="tips" class="section">
+    <div class="warn-card">
+      <div class="warn-title">翼状肩胛训练禁忌</div>
+      <div class="warn-item">× 避免初期做引体向上、杠铃硬拉 — 肩胛不稳定时会加重代偿<br>× 避免过度练胸（俯卧撑大量组数）— 胸肌过紧会拉扯肩胛向前<br>× 肩颈酸痛期间暂停Y-T-W，改为温和拉伸</div>
+    </div>
+    <div class="notice-card">
+      <div class="notice-title">每次训练时间分配（30分钟）</div>
+      <div class="notice-item">热身 5分钟 → 主训练 20分钟 → 拉伸放松 5分钟<br><br>热身建议：手臂绕环 + 髋关节活动 + 原地踏步，充分预热</div>
+    </div>
+    <div class="progress-section">
+      <div class="prog-title">预期效果时间线</div>
+      <div class="prog-row"><span class="prog-label">肩颈减少酸痛</span><div class="prog-bar-bg"><div class="prog-bar" style="width:30%; background:#85B7EB;"></div></div><span style="font-size:12px; color:#6b6b68;">2-3周</span></div>
+      <div class="prog-row"><span class="prog-label">翼状肩胛改善</span><div class="prog-bar-bg"><div class="prog-bar" style="width:50%; background:#AFA9EC;"></div></div><span style="font-size:12px; color:#6b6b68;">6-8周</span></div>
+      <div class="prog-row"><span class="prog-label">背部线条显现</span><div class="prog-bar-bg"><div class="prog-bar" style="width:65%; background:#5DCAA5;"></div></div><span style="font-size:12px; color:#6b6b68;">8-10周</span></div>
+      <div class="prog-row"><span class="prog-label">腿部收紧</span><div class="prog-bar-bg"><div class="prog-bar" style="width:60%; background:#AFA9EC;"></div></div><span style="font-size:12px; color:#6b6b68;">6-10周</span></div>
+      <div class="prog-row"><span class="prog-label">微马甲线</span><div class="prog-bar-bg"><div class="prog-bar" style="width:80%; background:#97C459;"></div></div><span style="font-size:12px; color:#6b6b68;">12-16周</span></div>
+    </div>
+    <div class="day-card">
+      <div class="day-header"><span class="day-badge badge-full">饮食配合</span><span class="day-title">简单原则</span></div>
+      <div class="exercise-list">
+        <div class="exercise-row"><div class="ex-num">蛋</div><div><div class="ex-name">蛋白质优先</div><div class="ex-detail">鸡胸肉、鸡蛋、豆腐 — 每餐都有，维持肌肉</div></div></div>
+        <div class="exercise-row"><div class="ex-num">控</div><div><div class="ex-name">控制精制碳水</div><div class="ex-detail">白米饭减半，换成糙米 / 红薯 / 燕麦</div></div></div>
+        <div class="exercise-row"><div class="ex-num">水</div><div><div class="ex-name">每日喝足水</div><div class="ex-detail">2000ml以上，有助代谢和减少水肿</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('visible');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>笔记</title>
+<script src="https://cdn.jsdelivr.net/npm/marked@15/marked.min.js"></script>
+<style>
+  :root {
+    --bg: #fafaf8;
+    --text-primary: #1a1a18;
+    --text-secondary: #6b6b68;
+    --text-accent: #185FA5;
+    --border: rgba(0,0,0,0.12);
+    --radius: 8px;
+    --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: var(--bg); color: var(--text-primary); padding: 1.5rem; max-width: 480px; margin: 0 auto; }
+
+  .back-btn {
+    display: inline-block; font-size: 13px; color: var(--text-accent);
+    cursor: pointer; margin-bottom: 20px;
+  }
+
+  .md-body h1 { font-size: 20px; font-weight: 500; margin-bottom: 16px; }
+  .md-body h2 { font-size: 16px; font-weight: 500; margin: 20px 0 10px; }
+  .md-body h3 { font-size: 14px; font-weight: 500; margin: 16px 0 8px; }
+  .md-body p { font-size: 14px; line-height: 1.7; color: var(--text-secondary); margin-bottom: 12px; }
+  .md-body ul, .md-body ol { padding-left: 20px; margin-bottom: 12px; }
+  .md-body li { font-size: 14px; line-height: 1.7; color: var(--text-secondary); margin-bottom: 4px; }
+  .md-body strong { color: var(--text-primary); font-weight: 500; }
+  .md-body code { font-size: 12px; background: #f0f0ee; padding: 2px 5px; border-radius: 4px; }
+  .md-body pre { background: #f0f0ee; border-radius: var(--radius); padding: 12px; overflow-x: auto; margin-bottom: 12px; }
+  .md-body pre code { background: none; padding: 0; }
+  .md-body blockquote { border-left: 2px solid #85B7EB; padding-left: 12px; margin: 12px 0; color: var(--text-secondary); }
+  .md-body hr { border: none; border-top: 0.5px solid var(--border); margin: 20px 0; }
+  .md-body a { color: var(--text-accent); }
+
+  .error { font-size: 13px; color: #c0392b; }
+</style>
+</head>
+<body>
+
+<span class="back-btn" onclick="history.back()">← 返回</span>
+<div id="content" class="md-body"></div>
+
+<script>
+  function showError(msg) {
+    const el = document.getElementById('content');
+    el.classList.add('error');
+    el.textContent = msg;
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const file = params.get('file');
+
+  if (!file) {
+    showError('未指定文件');
+  } else if (/^[^:]*$/.test(file) === false) {
+    showError('无效的文件路径');
+  } else {
+    fetch(file)
+      .then(r => {
+        if (!r.ok) throw new Error('文件不存在');
+        return r.text();
+      })
+      .then(text => {
+        const name = file.split('/').pop().replace(/\.md$/i, '');
+        document.title = name;
+        document.getElementById('content').innerHTML = marked.parse(text);
+      })
+      .catch(err => {
+        showError('无法加载文件：' + err.message);
+      });
+  }
+</script>
+
+</body>
+</html>
